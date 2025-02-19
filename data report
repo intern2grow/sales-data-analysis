@@ -1,0 +1,47 @@
+The highest category had highest revenue is Electronics. It is revenue is 7200 .
+SELECT category, revenue
+FROM sales.sales_data
+WHERE revenue = (SELECT MAX(revenue) FROM sales.sales_data)
+limit 1; 
+That is the  code of it
+The total revenue generated over year to company is 8981160
+select sum(revenue *12) as total_revenue
+from sales.sales_data;
+The highest product revenue is Smartphone . it revenue is 7200
+And it is price is 600
+select product,revenue,price
+from sales.sales_data
+where revenue in(select max(revenue)FROM sales.sales_data)
+limit 1;
+The total of the product that the company sold is in this code as the it is price and every product 
+select product,avg(quantity) as avergage_sold,price
+from sales.sales_data
+group by product,price
+order by price;
+The product that sold the most is smartphone is the most sold product. 
+SELECT product, revenue, price
+FROM sales.sales_data
+WHERE revenue = (SELECT MAX(revenue) FROM sales.sales_data)
+   OR revenue = (SELECT AVG(price) FROM sales.sales_data);
+The averge of revenue is 600 in excel =AVERAGE(F2:F370/E2:E270)
+  SELECT product, MAX(revenue) AS max_revenue, AVG(price) AS avg_price
+FROM sales.sales_data
+WHERE QUARTER(sale_date) = 1  -- Replace `1` with the desired quarter number
+GROUP BY product
+HAVING MAX(revenue) = (SELECT MAX(revenue) FROM sales.sales_data)
+   OR AVG(price) = (SELECT AVG(price) FROM sales.sales_data);
+   
+
+
+
+
+
+
+
+The highest category had highest revenue is Electronics. It is revenue is 7200 . The total revenue generated over year to company is 8981160. The product that sold the most is smartphone is the most sold product. The most expensive product is laptop.so that mean that the best product in company is smartphone. And many product are sold but the category that the company should focus on electronics because it is most paid in all categories . and it is maximum price is 1200 USA
+ 
+
+ 
+
+
+
